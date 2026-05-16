@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Zoo Cash Desk — Design Patterns</title>
+  <style>
+    body  { font-family: monospace; background: #1e1e1e; color: #d4d4d4; margin: 0; padding: 1rem; }
+    h1    { color: #569cd6; margin-bottom: .2rem; }
+    h2    { color: #4ec9b0; font-size: .9rem; margin: 0 0 1rem; font-weight: normal; }
+    pre   { white-space: pre-wrap; line-height: 1.6; }
+    .hdr  { color: #4ec9b0; font-weight: bold; }
+    .strat{ color: #dcdcaa; }
+    .obs  { color: #9cdcfe; }
+    .cmd  { color: #b5cea8; }
+    .tpl  { color: #c586c0; }
+    .fcd  { color: #ce9178; }
+    .err  { color: #f48771; }
+  </style>
+</head>
+<body>
+  <h1>Zoo Cash Desk — Design Patterns Final Assignment</h1>
+  <h2>Strategy · Observer · Command · Template Method · Facade</h2>
+  <pre id="out"></pre>
+  <script>
+    const out  = document.getElementById('out');
+    const _log = console.log.bind(console);
+    console.log = (...args) => {
+      _log(...args);
+      const line = args.map(a => String(a)).join(' ');
+      const span = document.createElement('span');
+      if      (line.includes('═'))            span.className = 'hdr';
+      else if (line.includes('[Strategy:'))   span.className = 'strat';
+      else if (line.includes('[Observer:') || line.includes('[Turnstile:') ||
+               line.includes('[DailyReport]') || line.includes('ALERT'))
+                                              span.className = 'obs';
+      else if (line.includes('[Cmd:'))        span.className = 'cmd';
+      else if (line.includes('Processing]')) span.className = 'tpl';
+      else if (line.includes('[Facade]') || line.includes('desk.'))
+                                              span.className = 'fcd';
+      else if (line.includes('REJECTED') || line.includes('Rejected') ||
+               line.includes('failed') || line.includes('Aborted'))
+                                              span.className = 'err';
+      span.textContent = line + '\n';
+      out.appendChild(span);
+    };
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
